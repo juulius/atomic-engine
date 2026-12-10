@@ -1,0 +1,100 @@
+name: Turing upstream sync
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply verified fast-forward and open sync PR (otherwise report only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: turing-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository_owner == 'juulius' && github.ref == 'refs/heads/turing-enhanced'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPLY: ${{ (github.event_name == 'schedule' && vars.TURING_SYNC_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.apply) }}
+    steps:
+      # No checkout, no upstream scripts, no external actions, no local runners.
+      - name: Compare and prepare reviewed sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          case "$repo" in
+            juulius/atomic-engine) upstream=AtomicBot-ai/atomic-engine ;;
+            juulius/Atomic-Chat) upstream=AtomicBot-ai/Atomic-Chat ;;
+            *) echo "::error::Unexpected repository"; exit 1 ;;
+          esac
+          ref_sha() { gh api "repos/$1/git/ref/heads/$2" --jq .object.sha; }
+          mirror=$(ref_sha "$repo" main)
+          target=$(ref_sha "$repo" turing-enhanced)
+          source=$(ref_sha "$upstream" main)
+          for sha in "$mirror" "$target" "$source"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Invalid commit SHA"; exit 1; }
+          done
+          printf 'Mirror: %s\nIntegration: %s\nUpstream: %s\nApply: %s\n' "$mirror" "$target" "$source" "$APPLY" >> "$GITHUB_STEP_SUMMARY"
+          # Both commits must exist in the upstream history, and mirror must be an ancestor.
+          if [[ "$mirror" != "$source" ]]; then
+            relation=$(gh api "repos/$upstream/compare/$mirror...$source")
+            if ! jq -e --arg old "$mirror" '.behind_by == 0 and .ahead_by > 0 and .merge_base_commit.sha == $old' <<< "$relation" >/dev/null; then
+              echo "::error::main is not a clean fast-forward of upstream; review manually"
+              exit 1
+            fi
+          fi
+          if [[ "$APPLY" != true ]]; then
+            echo "Report only; no refs or PRs changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Never force. Abort if another writer moved main since the comparison.
+          [[ "$(ref_sha "$repo" main)" == "$mirror" ]] || { echo "::error::main changed during comparison"; exit 1; }
+          if [[ "$mirror" != "$source" ]]; then
+            updated=$(gh api -X PATCH "repos/$repo/git/refs/heads/main" -f sha="$source" -F force=false --jq .object.sha)
+            [[ "$updated" == "$source" ]] || { echo "::error::Unexpected updated ref"; exit 1; }
+          fi
+          [[ "$(ref_sha "$repo" main)" == "$source" ]] || { echo "::error::Mirror differs from pinned upstream"; exit 1; }
+          target=$(ref_sha "$repo" turing-enhanced)
+          behind=$(gh api "repos/$repo/compare/$source...$target" --jq .behind_by)
+          [[ "$behind" =~ ^[0-9]+$ ]] || exit 1
+          if [[ "$behind" == 0 ]]; then
+            echo "Integration already contains upstream." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # One sync PR at a time; don't replace its reviewed commit when upstream advances.
+          open=$(gh api --paginate "repos/$repo/pulls?state=open&base=turing-enhanced&per_page=100" --jq '.[] | select(.head.repo.full_name == .base.repo.full_name and (.head.ref | startswith("sync/upstream-"))) | .html_url')
+          if [[ -n "$open" ]]; then
+            printf 'Existing sync PR (review first):\n%s\n' "$open" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="sync/upstream-$source"
+          prior=$(gh api -X GET "repos/$repo/pulls" -f state=all -f base=turing-enhanced -f head="juulius:$branch" --jq '.[].html_url')
+          if [[ -n "$prior" ]]; then
+            echo "::error::A previous PR for this exact revision exists; inspect it instead of creating duplicates"
+            printf '%s\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          existing=$(gh api "repos/$repo/git/matching-refs/heads/$branch" | jq -r --arg ref "refs/heads/$branch" '.[] | select(.ref == $ref) | .object.sha')
+          if [[ -z "$existing" ]]; then
+            gh api -X POST "repos/$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$source" >/dev/null
+          elif [[ "$existing" != "$source" ]]; then
+            echo "::error::Unexpected existing sync branch; no overwrite"
+            exit 1
+          fi
+          # No automatic merge. A merge commit is required to preserve upstream ancestry.
+          body=$(printf 'Pinned upstream: %s\n\nReview workflow/dependency changes and conflicts before merging. Use a merge commit (not squash/rebase) to preserve upstream ancestry. Run applicable checks explicitly; PRs opened with GITHUB_TOKEN may not trigger normal CI. No hardware validation performed.\n' "$source")
+          url=$(gh api -X POST "repos/$repo/pulls" -f title="[Other] Sync upstream ${source:0:12}" -f head="$branch" -f base=turing-enhanced -f body="$body" --jq .html_url)
+          printf 'Review PR: %s\n' "$url" >> "$GITHUB_STEP_SUMMARY"
