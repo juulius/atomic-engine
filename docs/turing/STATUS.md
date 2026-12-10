@@ -4,7 +4,7 @@ Last updated: 2026-12-10. This is the live handoff, not a promise of completed w
 
 ## Current phase
 
-P0 — bootstrap documentation and branch structure. The owner created both public forks; connector access and write permissions verified. The turing-enhanced branch was created from main in both repositories. The original AGENTS.md files exist; fork-specific guidance will link to this directory. Root main remains untouched. Default branch was main at inspection; changing it and enabling approved workflows are pending owner/configuration steps.
+P0 — bootstrap documentation and branch structure completed; P1 is the next task. The owner created both public forks; connector access and write permissions verified. The turing-enhanced branch was created from main in both repositories. The original AGENTS.md files exist; fork-specific guidance now links to this directory in both repositories. Root main remains untouched. Default branch was main at inspection; changing it and enabling approved workflows are pending owner/configuration steps.
 
 ## Verified observations (static, not runtime)
 
@@ -33,8 +33,18 @@ cmake --build build/turing --target strata-poly -j 4
 
 ## Active work
 
-- P0: documentation bootstrap; see commit history on turing-enhanced.
-- P1: first actionable engineering task, pending.
+- P0: bootstrap documentation and agent entry points committed on both turing-enhanced branches. No PR was needed for initial branch bootstrap; subsequent changes use PRs.
+- P1: next actionable engineering task. GitHub Issues is disabled in the engine fork (API 410); until enabled, use the checklist below as the tracking item.
 - P2–P8: pending, gated by roadmap.
+
+## P1 tracking checklist (temporary issue substitute)
+
+- [ ] Inspect workflows and build/release scripts in both forks; identify actual paths and pinned revisions.
+- [ ] Audit triggers, permissions, dependencies, publishing, architecture matrix, artifacts and storage.
+- [ ] Propose upstream sync PR workflow with deduplication, conflict handling and explicit downstream CI trigger validation.
+- [ ] Decide isolated build/GPU-test runners with owner; confirm default branch/scheduling configuration.
+- [ ] Submit focused PR(s), record actual validation, then begin P2.
+
+Owner action: enable Issues in repository Settings if issue tracking is desired, and set turing-enhanced as default branch after inherited workflow audit. Keep this checklist until a GitHub issue is available; do not duplicate open work.
 
 Update this file with each substantive PR using the handoff template in DEVELOPMENT.md. Keep the master roadmap stable unless evidence changes priorities.
