@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Fork-specific Turing Enhanced workflow
+
+This section applies on the fork integration branch `turing-enhanced` and its task branches, not to upstream `main`. Before any fork task, read [roadmap](docs/turing/ROADMAP.md), [live status](docs/turing/STATUS.md), [development workflow](docs/turing/DEVELOPMENT.md) and [benchmark protocol](docs/turing/BENCHMARKS.md). Follow the original project rules below as well. Keep main upstream-only; work through focused PRs targeting turing-enhanced. Check open work and actual evidence, select one unblocked roadmap item, and update the live handoff with tests, blockers and next action before finishing. Do not execute unreviewed public code on private runners or claim untested GPU compatibility. Bootstrap documentation is owner-requested; subsequent merges require owner approval or an approved gate.
+
 Version 0.2.20, engine 0.1.66. PolyStrata runs large mixture-of-experts models on a normal PC: one NVIDIA or AMD
 graphics card plus system RAM, on Windows or Linux, and on Apple Silicon Macs. Read
 **[docs/AI_REFERENCE.md](docs/AI_REFERENCE.md)** for model availability, APIs, hardware limits and source-backed claims.
