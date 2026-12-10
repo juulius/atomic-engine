@@ -2143,6 +2143,227 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_BASINKV_DEFER",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 43,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 155,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 1234,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 3081,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_DEFERRED.md:5"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Deferred BasinKV compression override; value 1 requires QSA and eager host decode. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BASINKV_DEVICE",
+   "backends": [
+    "cuda",
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 66,
+     "backend": "cuda",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 159,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:81"
+   ],
+   "status": "unsure",
+   "owner": "poly",
+   "note": "Explicit device/host selection; unset follows model and CLI configuration. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BASINKV_PREFILL_MODE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 48,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 3071
+    },
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 3073
+    }
+   ],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:12",
+    "docs/BASINKV_QSA.md:262"
+   ],
+   "status": "unsure",
+   "owner": "poly",
+   "note": "Selective horizon prefill when unset or set to selective. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BASINKV_PREFILL_PREFIX_ROWS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 1250,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 1297,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "int",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:307"
+   ],
+   "status": "unsure",
+   "owner": "poly",
+   "note": "Overrides prefill prefix rows; nonnegative integer, otherwise placement is automatic. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BASINKV_REUSE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/basinkv.cu",
+     "line": 3056,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:217"
+   ],
+   "status": "unsure",
+   "owner": "poly",
+   "note": "QSA cache reuse when unset or set to 1, subject to fit and width. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_BASINKV_TIMING",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 2421,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:226"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "BasinKV timing diagnostics when present. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_BATCH_ATTN_ROWS",
    "backends": [
     "cuda-hip",
@@ -5980,6 +6201,36 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DF2_COMMIT_TIME",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 320,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:227"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Prompt commit timing diagnostics when present. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DF2_CTX_BATCH",
    "backends": [
     "cuda-hip"
@@ -6009,6 +6260,36 @@
    "status": "rollback",
    "owner": "core",
    "note": "[auto] new in the Strata project's 0.2.19: on by default, set to 0 to turn it off (the scan's default_state)",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_CUT",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 825,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:224"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Enables tail trimming for non-tree budgeted DFlash2 when set to 1. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -6114,6 +6395,36 @@
    "status": "default",
    "owner": "program",
    "note": "[auto] on unless set to 0 (src/program/generate.cpp:19269)",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_FAST",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 168,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:213"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental device BasinKV DFlash2 fast path when set to 1. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -6396,6 +6707,36 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DF2_JOINT",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 240,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:161"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental joint mode: 0 (unset), prefix or map. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DF2_LOG_MIB",
    "backends": [
     "cuda-hip",
@@ -6657,6 +6998,97 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_DF2_PROMPT_EXPERTS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/engine.cpp",
+     "line": 11426,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:183",
+    "docs/QWEN4_DFLASH2_TAPS.md:286"
+   ],
+   "status": "unsure",
+   "owner": "poly",
+   "note": "Controls prompt expert promotion when eligible; unset follows pool configuration. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_RANK",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 203,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "string",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:333"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Nonempty ranking model selection for experimental DFlash2 ranker. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_RANK_TRACE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 204,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:349"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental rank trace when set to 1. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_DF2_RING_LOG",
    "backends": [
     "cuda-hip",
@@ -6844,6 +7276,36 @@
    "status": "research",
    "owner": "core",
    "note": "[auto] not documented for users; code default not readable from the call",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_SHORT",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 171,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:220"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental short graph mode when set to 1 and device BasinKV is active. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -7046,6 +7508,96 @@
    "status": "research",
    "owner": "core",
    "note": "[reviewed] Timing/diagnostic switch for DFlash2 screens. [blackwell/RESULTS-DF2NV.md:100]",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_TOPK",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_dflash2.inc",
+     "line": 246,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:169"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Diagnostic top-k trace when present. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_TREE_CHECK",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 1569,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:261"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Optional tree-path parity diagnostic when present. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_DF2_UNION",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 1263,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:256"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental shared tree-owner allocation when set to 1 in DFlash2. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -16068,6 +16620,36 @@
    "status": "opt-in",
    "owner": "hy4flash/run",
    "note": "override VRAM expert budget in GiB for strata-hy4",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_I8M_ADA_TILES",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/kernels/cuda/i8_mma.cuh",
+     "line": 1319,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:345"
+   ],
+   "status": "unsure",
+   "owner": "kernels/cuda",
+   "note": "SM89 tile override; unset uses device detection (RTX 4090). Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -35185,6 +35767,43 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_POLY_MTP_TIMING",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 1182,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 1185,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/BASINKV_QSA.md:75",
+    "docs/BASINKV_QSA.md:116"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "BasinKV and MTP timing diagnostics when present. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_POLY_NV4_TILE",
    "backends": [
     "cuda-hip"
@@ -35379,6 +35998,34 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_POLY_QWEN4_FORCE_WINDOW",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/main.cpp",
+     "line": 834,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental forced window selection when set to 1 and eligible. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_POLY_QWEN4_METAL_PIECES",
    "backends": [
     "metal"
@@ -35532,6 +36179,36 @@
    "status": "opt-in",
    "owner": "",
    "note": "Set to 1 to poll Metal decode completion with Metal optimization enabled. The Metal fast preset enables polling.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_POLY_QWEN4_TAPS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4.cpp",
+     "line": 135,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:3"
+   ],
+   "status": "research",
+   "owner": "poly",
+   "note": "Diagnostic tap output path; disables graphs and excludes MTP. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -52681,6 +53358,36 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_VERIFY_EXPERTS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/kernels/cuda/iq_kernels.cu",
+     "line": 8082,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:322"
+   ],
+   "status": "research",
+   "owner": "kernels/cuda",
+   "note": "Experimental fixed-shape expert specialization when value starts with 1. Registration only; classification provisional pending upstream review.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_VERIFY_FIND",
    "backends": [
     "sycl"
@@ -53070,6 +53777,36 @@
    "status": "research",
    "owner": "sycl/core",
    "note": "[auto] diagnostic / trace / measurement switch by name or by code, not documented for users",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_VERIFY_Q8",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/kernels/cuda/native_mmvq.cu",
+     "line": 1969,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/QWEN4_DFLASH2_TAPS.md:314"
+   ],
+   "status": "research",
+   "owner": "kernels/cuda",
+   "note": "Experimental Q8 verification path when value starts with 1. Registration only; classification provisional pending upstream review.",
    "retire_after": "",
    "retired_in": ""
   },
