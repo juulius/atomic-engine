@@ -34,17 +34,9 @@ cmake --build build/turing --target strata-poly -j 4
 ## Active work
 
 - P0: bootstrap documentation and agent entry points committed on both turing-enhanced branches. No PR was needed for initial branch bootstrap; subsequent changes use PRs.
-- P1: next actionable engineering task. GitHub Issues is disabled in the engine fork (API 410); until enabled, use the checklist below as the tracking item.
+- P1: next actionable engineering task, tracked in [issue #1](https://github.com/juulius/atomic-engine/issues/1). GitHub Issues is now enabled; the issue is the authoritative task checklist.
 - P2–P8: pending, gated by roadmap.
 
-## P1 tracking checklist (temporary issue substitute)
-
-- [ ] Inspect workflows and build/release scripts in both forks; identify actual paths and pinned revisions.
-- [ ] Audit triggers, permissions, dependencies, publishing, architecture matrix, artifacts and storage.
-- [ ] Propose upstream sync PR workflow with deduplication, conflict handling and explicit downstream CI trigger validation.
-- [ ] Decide isolated build/GPU-test runners with owner; confirm default branch/scheduling configuration.
-- [ ] Submit focused PR(s), record actual validation, then begin P2.
-
-Owner action: enable Issues in repository Settings if issue tracking is desired, and set turing-enhanced as default branch after inherited workflow audit. Keep this checklist until a GitHub issue is available; do not duplicate open work.
+Owner action: set turing-enhanced as default branch after inherited workflow audit. Track P1 acceptance and work in issue #1; no duplicate checklist.
 
 Update this file with each substantive PR using the handoff template in DEVELOPMENT.md. Keep the master roadmap stable unless evidence changes priorities.
