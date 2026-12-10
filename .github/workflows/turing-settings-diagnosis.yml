@@ -1,0 +1,32 @@
+name: Turing settings diagnosis
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/turing-settings-diagnosis.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.repository == 'juulius/atomic-engine' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'ci/upstream-sync'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Derive missing registry entries from actual source
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          import settings_register as s
+          old = {e["name"] for e in json.loads(s.REGISTER.read_text(encoding="utf-8"))["settings"]}
+          for e in s.build(with_git=False)["settings"]:
+              if e["name"] not in old:
+                  print("MISSING_ENTRY " + json.dumps(e, ensure_ascii=False))
+                  for site in e["reads"]:
+                      lines = Path(site["file"]).read_text(encoding="utf-8", errors="replace").splitlines()
+                      i = site["line"] - 1
+                      print("SOURCE " + site["file"] + ":" + str(i+1) + " " + json.dumps(lines[max(0,i-1):i+5]))
+          PY
