@@ -53114,6 +53114,34 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_VERIFY_ROUTES",
+   "backends": [
+    "cuda"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/poly/qwen4_ops.cu",
+     "line": 449,
+     "backend": "cuda",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "off",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "status": "research",
+   "owner": "poly",
+   "note": "Experimental Qwen4 route planning path. Enabled when the environment value begins with 1; selects plan_bits for 17–64 entries. Off by default. No performance claim.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_VERIFY_SPLIT",
    "backends": [
     "sycl"
